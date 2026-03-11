@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: sans-serif; background: #121212; color: white; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .login-box { text-align: center; }
+        input { padding: 10px; border-radius: 5px; border: none; outline: none; width: 250px; }
+        #game-container { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="login-box">
+        <h2>Enter Access Key</h2>
+        <input type="password" id="pass" placeholder="Enter keycode..." onkeydown="if(event.key==='Enter') check()">
+    </div>
+
+    <div id="game-container"></div>
+
+    <script>
+        function check() {
+            const val = document.getElementById('pass').value;
+            if (val === 'goguardiansucks') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('game-container').style.display = 'block';
+                loadGame();
+            } else {
+                alert('Wrong password');
+            }
+        }
+
+        function loadGame() {
+            // This injects your provided Dadish code into the container
+            const container = document.getElementById('game-container');
+            container.innerHTML = `
+                <base href="https://cdn.jsdelivr.net/gh/fork-so-the-site-i-take-wont-be-deleted/bulbasaurchat.github.io@main/games/dadish/">
+                <div id="content" style="width:100%; height:100%; background:#000;"></div>
+            `;
+
+            const scripts = [
+                "game-cdn.poki.com/scripts/v2/poki-sdk.js",
+                "Dadish POKI.js"
+            ];
+
+            scripts.forEach(src => {
+                let s = document.createElement('script');
+                s.src = "https://cdn.jsdelivr.net/gh/fork-so-the-site-i-take-wont-be-deleted/bulbasaurchat.github.io@main/games/dadish/" + src;
+                s.async = false;
+                document.head.appendChild(s);
+            });
+
+            // Wait a moment for scripts to load then embed
+            setTimeout(() => {
+                if (typeof lime !== 'undefined') {
+                    lime.embed('Dadish POKI', 'content', window.innerWidth, window.innerHeight);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
